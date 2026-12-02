@@ -571,6 +571,20 @@ in
 
   coalton-doc = coalton.overrideAttrs { lispSystems = [ "coalton/doc" ]; };
 
+  coalton-io = lispDerivation (self: {
+    lispSystem = "coalton-io";
+    src = sources.coalton-io;
+    lispDependencies = [
+      uiop
+      coalton
+      named-readtables
+      atmoics
+      usocket
+      usocket-server
+    ]
+    ++ lib.optionals (self.doCheck or false) [ fiasco ];
+  });
+
   circular-streams = lispDerivation (self: {
     lispSystem = "circular-streams";
     src = sources.circular-streams;
